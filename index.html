@@ -3,18 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turki Altheebe - English Exams</title>
+  <title>Turki Altheebe - Learn English</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; background: #f5f7fa; color: #222; }
-    h1 { color: #1a4d8f; }
-    .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 16px 40px; background: #fbf7e6; color: #2b2b2b; line-height: 1.6; }
+    nav { background: #2f6b3f; padding: 12px 16px; margin: 0 -16px 24px; }
+    nav a { color: #fbf7e6; text-decoration: none; margin-right: 18px; font-weight: bold; }
+    h1 { color: #2f6b3f; font-size: 36px; margin-bottom: 4px; }
+    h2 { color: #2f6b3f; margin-top: 0; }
+    .sub { font-size: 18px; margin-top: 0; }
+    .cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+    .card { flex: 1 1 280px; background: #fffdf2; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .btn { display: inline-block; background: #2f6b3f; color: #fbf7e6; padding: 10px 22px; border-radius: 20px; text-decoration: none; font-weight: bold; }
+    .btn:hover { background: #245431; }
+    footer { margin-top: 40px; text-align: center; color: #666; font-size: 14px; }
   </style>
 </head>
 <body>
-  <h1>Turki Altheebe</h1>
-  <div class="box">
-    <h2>English Exams</h2>
-    <p>Welcome to my English exam website. Exams are coming soon.</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="learn.html">Learn</a>
+    <a href="exam.html">Exams</a>
+  </nav>
+
+  <h1>Learn English with Turki</h1>
+  <p class="sub">Lessons and practice exams for beginner, intermediate and advanced learners.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Learn</h2>
+      <p>Grammar, vocabulary and tips for every level, from your first greetings to advanced idioms.</p>
+      <a class="btn" href="learn.html">Start learning</a>
+    </div>
+    <div class="card">
+      <h2>Exams</h2>
+      <p>Test yourself with a quick five-question exam. The questions are random, so every try is different.</p>
+      <a class="btn" href="exam.html">Take an exam</a>
+    </div>
   </div>
+
+  <footer>Made by Turki Altheebe</footer>
 </body>
 </html>
