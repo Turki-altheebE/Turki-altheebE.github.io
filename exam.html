@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Exams - Turki Altheebe</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 16px 40px; background: #fbf7e6; color: #2b2b2b; line-height: 1.6; }
+    nav { background: #2f6b3f; padding: 12px 16px; margin: 0 -16px 24px; }
+    nav a { color: #fbf7e6; text-decoration: none; margin-right: 18px; font-weight: bold; }
+    h1, h2 { color: #2f6b3f; }
+    .box { background: #fffdf2; padding: 18px 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    button { background: #2f6b3f; color: #fbf7e6; border: none; padding: 10px 20px; border-radius: 20px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 4px 6px 4px 0; }
+    button:hover { background: #245431; }
+    .q { margin-bottom: 18px; }
+    .q p { font-weight: bold; margin-bottom: 6px; }
+    label { display: block; padding: 6px 10px; margin: 4px 0; border-radius: 6px; cursor: pointer; background: #f1f4e3; }
+    label:hover { background: #e4edcf; }
+    .right { background: #cfe8c6 !important; }
+    .wrong { background: #f5cccc !important; }
+    .score { font-size: 22px; font-weight: bold; color: #2f6b3f; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="learn.html">Learn</a>
+    <a href="exam.html">Exams</a>
+  </nav>
+
+  <h1>English Exams</h1>
+  <p>Choose your level. Each exam has 5 questions picked at random, so every try is different.</p>
+
+  <div id="menu" class="box">
+    <button onclick="startExam('beginner')">Beginner</button>
+    <button onclick="startExam('intermediate')">Intermediate</button>
+    <button onclick="startExam('advanced')">Advanced</button>
+  </div>
+
+  <div id="exam" class="box hidden">
+    <h2 id="examTitle"></h2>
+    <div id="questions"></div>
+    <button id="submitBtn" onclick="submitExam()">Submit answers</button>
+    <div id="result"></div>
+    <button id="againBtn" class="hidden" onclick="startExam(currentLevel)">Try again with new questions</button>
+    <button id="backBtn" class="hidden" onclick="backToMenu()">Choose another level</button>
+  </div>
+
+  <script>
+    var bank = {
+      beginner: [
+        { q: "I ___ a student.", o: ["am", "is", "are"], a: 0 },
+        { q: "She ___ tea every morning.", o: ["drink", "drinks", "drinking"], a: 1 },
+        { q: "They ___ at home now.", o: ["is", "am", "are"], a: 2 },
+        { q: "What is the opposite of \"big\"?", o: ["small", "tall", "long"], a: 0 },
+        { q: "Which greeting is for the evening?", o: ["Good morning", "Good evening", "Good afternoon"], a: 1 },
+        { q: "___ you like coffee?", o: ["Does", "Do", "Is"], a: 1 },
+        { q: "He ___ not like fish.", o: ["do", "is", "does"], a: 2 },
+        { q: "How many days are in a week?", o: ["five", "seven", "ten"], a: 1 },
+        { q: "Choose the correct sentence.", o: ["She go to school.", "She goes to school.", "She going to school."], a: 1 },
+        { q: "My brother is my mother's ___.", o: ["son", "father", "uncle"], a: 0 }
+      ],
+      intermediate: [
+        { q: "I ___ to Jeddah three times.", o: ["went", "have been", "go"], a: 1 },
+        { q: "If it rains, we ___ at home.", o: ["stay", "stayed", "would stay"], a: 0 },
+        { q: "She ___ here since 2020.", o: ["lives", "lived", "has lived"], a: 2 },
+        { q: "\"Give up\" means:", o: ["stop trying", "start again", "look for"], a: 0 },
+        { q: "I ___ study tonight. It's my plan.", o: ["will", "am going to", "did"], a: 1 },
+        { q: "If I had more time, I ___ learn French.", o: ["will", "would", "am"], a: 1 },
+        { q: "We ___ dinner when the phone rang.", o: ["were having", "have", "had had"], a: 0 },
+        { q: "He is ___ than his brother.", o: ["tall", "taller", "tallest"], a: 1 },
+        { q: "Please ___ the lights when you leave.", o: ["turn off", "give up", "find out"], a: 0 },
+        { q: "I didn't see her yesterday. Which time word fits past simple?", o: ["since", "yesterday", "already"], a: 1 }
+      ],
+      advanced: [
+        { q: "If I had studied harder, I ___ passed.", o: ["would have", "will have", "would"], a: 0 },
+        { q: "___ I known, I would have called.", o: ["If", "Had", "Have"], a: 1 },
+        { q: "\"A blessing in disguise\" means:", o: ["a hidden danger", "something bad that turns out good", "a secret gift"], a: 1 },
+        { q: "Not only ___ she finish early, but she also checked everything.", o: ["did", "does", "has"], a: 0 },
+        { q: "The report ___ on Monday.", o: ["finished", "was finished", "has finish"], a: 1 },
+        { q: "She said that she ___ already left.", o: ["has", "had", "have"], a: 1 },
+        { q: "Choose the correct collocation.", o: ["do a decision", "make a decision", "take a decision up"], a: 1 },
+        { q: "\"On the same page\" means:", o: ["reading together", "in agreement", "very busy"], a: 1 },
+        { q: "Which linking word shows contrast?", o: ["therefore", "however", "in addition"], a: 1 },
+        { q: "It is believed ___ the plan will succeed.", o: ["that", "what", "of"], a: 0 }
+      ]
+    };
+
+    var currentLevel = "";
+    var currentSet = [];
+
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function startExam(level) {
+      currentLevel = level;
+      currentSet = shuffle(bank[level]).slice(0, 5);
+      document.getElementById("menu").classList.add("hidden");
+      document.getElementById("exam").classList.remove("hidden");
+      document.getElementById("examTitle").textContent = level.charAt(0).toUpperCase() + level.slice(1) + " Exam";
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("submitBtn").classList.remove("hidden");
+      document.getElementById("againBtn").classList.add("hidden");
+      document.getElementById("backBtn").classList.add("hidden");
+
+      var html = "";
+      for (var i = 0; i < currentSet.length; i++) {
+        html += '<div class="q"><p>' + (i + 1) + ". " + currentSet[i].q + "</p>";
+        for (var k = 0; k < currentSet[i].o.length; k++) {
+          html += '<label id="l' + i + "_" + k + '"><input type="radio" name="q' + i + '" value="' + k + '"> ' + currentSet[i].o[k] + "</label>";
+        }
+        html += "</div>";
+      }
+      document.getElementById("questions").innerHTML = html;
+      window.scrollTo(0, 0);
+    }
+
+    function submitExam() {
+      var score = 0;
+      for (var i = 0; i < currentSet.length; i++) {
+        var chosen = document.querySelector('input[name="q' + i + '"]:checked');
+        var correct = currentSet[i].a;
+        document.getElementById("l" + i + "_" + correct).classList.add("right");
+        if (chosen) {
+          var val = parseInt(chosen.value, 10);
+          if (val === correct) { score++; }
+          else { document.getElementById("l" + i + "_" + val).classList.add("wrong"); }
+        }
+      }
+      var msg = "Great job!";
+      if (score <= 2) { msg = "Keep practicing, you'll get there."; }
+      else if (score <= 4) { msg = "Good work!"; }
+      document.getElementById("result").innerHTML = '<p class="score">Your score: ' + score + " out of " + currentSet.length + "</p><p>" + msg + "</p>";
+      document.getElementById("submitBtn").classList.add("hidden");
+      document.getElementById("againBtn").classList.remove("hidden");
+      document.getElementById("backBtn").classList.remove("hidden");
+    }
+
+    function backToMenu() {
+      document.getElementById("exam").classList.add("hidden");
+      document.getElementById("menu").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
